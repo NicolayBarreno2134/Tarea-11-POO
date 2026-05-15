@@ -1,8 +1,9 @@
 package Ejercicio1;
+
 import java.util.Scanner;
 
 public class Main {
-    public static void main() {
+    public static void main(String[] args) { // corregido: debe ser String[] args
         Scanner sc = new Scanner(System.in);
 
         try {
@@ -13,7 +14,12 @@ public class Main {
             // 2. Intentar convertir a entero (puede lanzar NumberFormatException)
             int numero = Integer.parseInt(entrada);
 
-            // 3. Dividir 100 entre el número (puede lanzar ArithmeticException)
+            // 3. Validar división por cero
+            if (numero == 0) {
+                throw new ArithmeticException("División por cero");
+            }
+
+            // 4. Dividir 100 entre el número (ahora seguro)
             double resultado = 100.0 / numero;
             System.out.println("Resultado: " + resultado);
 
@@ -24,7 +30,7 @@ public class Main {
             // Entrada no numérica
             System.out.println("Debe ingresar un número válido.");
         } finally {
-            // 4. Bloque finally siempre se ejecuta
+            // Bloque finally siempre se ejecuta
             System.out.println("Programa finalizado correctamente.");
         }
 
